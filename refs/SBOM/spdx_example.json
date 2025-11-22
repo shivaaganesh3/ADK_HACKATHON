@@ -1,0 +1,13 @@
+{
+    "SPDXID": "SPDXRef-DOCUMENT",
+    "spdxVersion": "SPDX-2.3",
+    "name": "sample-sbom",
+    "packages": [
+        {
+            "SPDXID": "SPDXRef-Pkg-log4j",
+            "name": "log4j-core",
+            "versionInfo": "2.13.3",
+            "downloadLocation": "pkg:maven/org.apache.logging.log4j/log4j-core@2.13.3"
+        }
+    ]
+}

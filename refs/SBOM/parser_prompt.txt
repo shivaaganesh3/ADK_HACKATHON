@@ -1,0 +1,26 @@
+You are implementing an SBOM parser & normalizer for the "CVE Auto-Analyzer" project.
+
+Requirements:
+1. Accept input SBOMs in these plausible formats:
+   - CycloneDX JSON (preferred). Key: "components" array; component objects may include keys: group, name, version, purl.
+   - Minimal JSON form with "components" array of {"name": "...", "version": "..."}.
+   - SPDX JSON with "packages" array and "versionInfo".
+2. Output MUST be a JSON array of normalized component objects with keys:
+   - "name": canonical "group:name" if group exists, otherwise "name" (for npm/python packages use the package name)
+   - "artifact": artifact name only (e.g., "log4j-core")
+   - "group": groupId / organization (nullable)
+   - "version": exact string
+   - "purl": package URL if present or constructed if possible
+   - "language": inferred language/ecosystem ("maven","npm","pypi","go","unknown")
+3. Matching rules:
+   - If CycloneDX has group + name, combine as "group:name".
+   - If only name contains "group:artifact" style, split on first ":".
+   - If purl provided, parse purl to fill fields.
+4. Error handling:
+   - Return an empty list on parse errors but include an "errors" list explaining why.
+5. Provide unit tests (small) showing parsing of:
+   - cyclonedx_example.json
+   - minimal_example.json
+   - spdx_example.json
+
+Return only valid JSON for the normalized result when requested by the caller. When asked to produce code, generate a single Python file `normalize.py` that implements `normalize_sbom(bytes_or_str)` and a small CLI for testing.
